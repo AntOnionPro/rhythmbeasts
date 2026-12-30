@@ -64,7 +64,7 @@ video{max-width:1100px;margin:auto;aspect-ratio:16/9;background:#000}
 .caja ol{padding-left:22px;margin-bottom:0}.caja li+li{margin-top:8px}
 
 footer{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:40px;padding:56px max(5vw,16px);max-width:1360px;margin:auto;font-size:16px}
-footer h3{font-size:30px;margin-bottom:8px}footer img{width:130px;margin-bottom:12px}footer p+p{margin-top:8px}
+footer h3{font-size:30px;margin-bottom:8px}footer img{image-rendering:pixelated;margin-bottom:12px}footer p+p{margin-top:8px}
 
 @media(max-width:900px){.fichas{grid-template-columns:repeat(2,minmax(0,1fr))}.grande,footer{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
