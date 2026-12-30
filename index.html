@@ -1,91 +1,117 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RHYTHM BEASTS</title>
-    <link rel="icon" href="assets/Union.svg" type="img/png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhythm Beasts</title>
+<meta name="description" content="Juego de pelea y ritmo en pixel art. Descarga la Alpha 1 para Windows y Linux y mira los avances.">
+<meta property="og:title" content="Rhythm Beasts">
+<meta property="og:description" content="A 2D pixel art rhythm fighting game. Alpha 1 for Windows and Linux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rhythmbeasts.com/">
+<meta property="og:image" content="https://rhythmbeasts.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#top">
-                <img class="logo-nav" src="assets/imagotipo_horizontal_white.svg" alt="Rhythm Beasts">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="right collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#sinopsis">Sinopsis</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#estilo">Estilo Visual</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#top">Modo de Juego</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Acerca de</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<nav>
+  <a href="#inicio" class="marca"><img src="img/logo.png" alt="Rhythm Beasts" width="474" height="76"></a>
+  <div class="ligas">
+    <a href="#trailer" data-en="Trailer">Tráiler</a>
+    <a href="#peleadores" data-en="Fighters">Peleadores</a>
+    <a href="#avances" data-en="Progress">Avances</a>
+    <a href="#descargar" data-en="Download">Descargar</a>
+  </div>
+  <button id="idioma" type="button" lang="en" aria-label="Switch to English">EN</button>
+</nav>
 
-    <section class="preview" id="top">
-        <canvas id="gameplayLoop"></canvas>
-        <div class="stage-meta">
-            <div><span id="bpmLabel">126</span> bpm &middot; <span id="secLabel">calma</span></div>
-            <div>compás <b id="barLabel">1</b></div>
-        </div>
-        <button id="soundToggle" class="sound-toggle" type="button">Activar sonido</button>
-        <div class="scroll-indicator" aria-hidden="true">&#8595;</div>
-        <div class="hero-fade" aria-hidden="true"></div>
-        <audio id="cancion" src="assets/cancion.mp3" loop preload="auto"></audio>
-    </section>
+<header id="inicio">
+  <div class="titulo">
+    <h1><img src="img/logo.png" alt="Rhythm Beasts" width="474" height="76"></h1>
+    <p data-en="A pixel art fighting game where you attack to the beat of the music.">Un juego de pelea en pixel art donde se ataca al ritmo de la música.</p>
+    <div class="botones">
+      <a class="boton" href="#descargar" data-en="Download Alpha 1">Descargar Alpha 1</a>
+      <a class="boton claro" href="#trailer" data-en="Watch the trailer">Ver el tráiler</a>
+    </div>
+  </div>
+  <div class="bestias" id="bestias"></div>
+</header>
 
-    <section class="panel panel--cyan" id="sinopsis">
-        <div class="panel-inner">
-            <p class="panel-index">01</p>
-            <h2 class="panel-title">Sinopsis</h2>
-            <div class="panel-body">
-                <p class="lead">Eres el vacío en el centro del compás. Todo lo que suena viene hacia ti.</p>
-                <p>Las bestias no se derrotan a golpes: se desarman a tiempo. Cada una canta, y cada canto se convierte en proyectiles que entran desde el borde de la pantalla. Tu única defensa es el parry, y el parry solo existe en el instante exacto del beat.</p>
-                <p>Fallar no te quita vida de inmediato. Fallar rompe la cadena, y la bestia recupera terreno. La partida se gana sosteniendo el ritmo más tiempo del que la bestia puede sostener el suyo.</p>
-            </div>
-        </div>
-    </section>
+<main>
+<section id="trailer" class="noche">
+  <h2 data-en="See it in motion">Míralo en movimiento</h2>
+  <video controls preload="none" playsinline poster="img/erupcion.webp" width="1280" height="720"><source src="video/trailer.mp4" type="video/mp4"></video>
+</section>
 
-    <section class="panel panel--mint" id="estilo">
-        <div class="panel-inner">
-            <p class="panel-index">02</p>
-            <h2 class="panel-title">Estilo Visual</h2>
-            <div class="panel-body">
-                <p class="lead">Negro absoluto, cinco colores, cero decoración inútil.</p>
-                <p>Cada tecla tiene un color y un sector del círculo. No hay iconografía que memorizar: el color te dice qué tocar y el ángulo te dice desde dónde viene. El fondo no es un adorno, es un instrumento más — se tiñe con el color de los parrys que acabas de acertar y respira con el bombo.</p>
-                <ul class="swatches">
-                    <li><span class="dot" style="--c:#4de8e0"></span>D</li>
-                    <li><span class="dot" style="--c:#6fffb0"></span>F</li>
-                    <li><span class="dot" style="--c:#ffe14d"></span>Espacio</li>
-                    <li><span class="dot" style="--c:#ff3dae"></span>J</li>
-                    <li><span class="dot" style="--c:#b06bff"></span>K</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<section id="peleadores">
+  <h2 data-en="Four fighters, four ways to keep the beat">Cuatro peleadores, cuatro formas de llevar el ritmo</h2>
+  <p class="intro" data-en="Tap one to see its attack.">Toca a cada uno para ver su ataque.</p>
+  <div class="fichas" id="fichas"></div>
+</section>
 
-    <footer class="site-footer">
-        <img class="logo-footer" src="assets/imagotipo_horizontal_white.svg" alt="Rhythm Beasts">
-        <p>&copy; 2026 Rhythm Beasts</p>
-    </footer>
+<section id="combos" class="crema">
+  <h2 data-en="Each beast has a combo of its own">Cada bestia tiene un combo propio</h2>
+  <p class="intro" data-en="Song combos only work for one character, on their home stage. Land the pattern in time and the stage joins the fight.">Los combos de canción son de un solo personaje y en su propio escenario. Acierta el patrón a tiempo y el escenario pelea contigo.</p>
+  <div class="combos">
+    <figure><img loading="lazy" src="img/erupcion.webp" width="1280" height="720" alt=""><figcaption><b>Erupción</b> <span data-en="Wolf, on the volcanoes">Lobo, en los volcanes</span></figcaption></figure>
+    <figure><img loading="lazy" src="img/oinc.webp" width="1280" height="720" alt=""><figcaption><b>Oinc Infernal</b> <span data-en="Pig, on the farm">Cerdo, en la granja</span></figcaption></figure>
+    <figure><img loading="lazy" src="img/petalos.webp" width="1280" height="720" alt=""><figcaption><b>Danza de Pétalos</b> <span data-en="Panda, among the cherry trees">Panda, entre los cerezos</span></figcaption></figure>
+    <figure><img loading="lazy" src="img/alba.webp" width="1280" height="720" alt=""><figcaption><b>Caza del Alba</b> <span data-en="Eagle, in the sky">Águila, en el cielo</span></figcaption></figure>
+  </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/gameplay-loop.js"></script>
-    <script src="js/site.js"></script>
+<section id="avances" class="noche">
+  <h2 data-en="What is being built now">Lo que se está construyendo</h2>
+  <p class="intro" data-en="None of this is in Alpha 1 yet, and it may still change.">Nada de esto está todavía en la Alpha 1, y puede cambiar.</p>
+  <article class="grande">
+    <img loading="lazy" src="img/mapa.webp" width="1280" height="720" alt="">
+    <div><h3 data-en="Story mode">Modo historia</h3>
+    <p data-en="The animal kingdom split into towns that no longer greet each other. The map has twelve places separated by rivers, and the story starts in Nohara, the town of the pandas.">El reino animal se separó en pueblos que ya ni se saludan. El mapa tiene doce lugares divididos por ríos, y la historia empieza en Nohara, el pueblo de los pandas.</p></div>
+  </article>
+  <div class="tres">
+    <article><img loading="lazy" src="img/nohara.webp" width="1280" height="720" alt=""><h3 data-en="Exploring Nohara">Explorar Nohara</h3><p data-en="Walk freely and talk to the neighbors before going to work.">Camina libremente y habla con los vecinos antes de ir a trabajar.</p></article>
+    <article><img loading="lazy" src="img/cosecha.webp" width="1280" height="720" alt=""><h3 data-en="The bamboo harvest">La cosecha de bambú</h3><p data-en="Kim, a young panda, learns to fight by kicking bamboo in time.">Kim, un joven panda, aprende a pelear pateando bambú a tiempo.</p></article>
+    <article><img loading="lazy" src="img/tortuga.webp" width="1280" height="720" alt=""><h3 data-en="The Turtle and the beach">La Tortuga y la playa</h3><p data-en="A fifth fighter, with bubbles, waves and an acid storm.">Una quinta peleadora, con burbujas, olas y una tormenta ácida.</p></article>
+    <article><img loading="lazy" src="img/estilos.webp" width="1280" height="720" alt=""><h3 data-en="Clashing art styles">Estilos que chocan</h3><p data-en="Each fighter paints the stage in their own style: pixel art, flat color, watercolor or gummy.">Cada peleador pinta el escenario con su estilo: pixel art, color plano, acuarela o gomita.</p></article>
+  </div>
+</section>
+
+<section id="descargar">
+  <div class="caja">
+    <h2 data-en="Play Alpha&nbsp;1: Pineapple">Juega la Alpha&nbsp;1: Pineapple</h2>
+    <p data-en="Free, no installation. It has four fighters, four stages, a guided tutorial, practice mode, controller support and fights against the CPU. The game is in Spanish.">Gratis y sin instalar. Trae cuatro peleadores, cuatro escenarios, tutorial guiado, modo práctica, soporte para mandos y combates contra la CPU.</p>
+    <div class="botones">
+      <a class="boton" href="https://github.com/AntOnionPro/rhythmbeasts-2/releases/download/v0.1.0-alpha.1/rhythmbeasts-2-v0.1.0-alpha.1-windows-x86_64.zip">Windows <small>50 MB</small></a>
+      <a class="boton" href="https://github.com/AntOnionPro/rhythmbeasts-2/releases/download/v0.1.0-alpha.1/rhythmbeasts-2-v0.1.0-alpha.1-linux-x86_64.zip">Linux <small>40 MB</small></a>
+    </div>
+    <ol>
+      <li data-en="Extract the whole .zip. Do not open the game from inside it.">Extrae todo el .zip. No abras el juego desde adentro.</li>
+      <li data-en="Open rhythmbeasts-2.exe on Windows or rhythmbeasts-2.x86_64 on Linux.">Abre rhythmbeasts-2.exe en Windows o rhythmbeasts-2.x86_64 en Linux.</li>
+      <li data-en="If Windows shows a warning, it is because the game is not signed yet: choose “More info” and “Run anyway”.">Si Windows muestra un aviso, es porque el juego aún no está firmado: elige «Más información» y «Ejecutar de todas formas».</li>
+    </ol>
+    <p><a href="https://github.com/AntOnionPro/rhythmbeasts-2/releases" data-en="All versions on GitHub">Todas las versiones en GitHub</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <img src="img/solant.svg" alt="Solant" width="1158" height="500">
+    <p data-en="Solant is one developer. Rhythm Beasts is the first game released under this name.">Solant es un solo desarrollador. Rhythm Beasts es el primer juego que sale con este nombre.</p>
+  </div>
+  <div>
+    <h3 data-en="About the use of AI">Sobre el uso de IA</h3>
+    <p data-en="The game is made with the help of generative AI for code, art, sound and text. The concept, characters and creative direction are mine. The plan is to gradually replace that content with my own work and with songs made by real people.">El juego se hace con ayuda de IA generativa en código, arte, sonido y textos. El concepto, los personajes y la dirección creativa son míos. El plan es reemplazar poco a poco ese contenido con trabajo propio y con canciones hechas por gente real.</p>
+  </div>
+  <div>
+    <h3 data-en="Something feels off?">¿Algo se siente mal?</h3>
+    <p data-en="Tell me what you would change after playing.">Cuéntame qué cambiarías después de jugarlo.</p>
+    <p><a href="mailto:hello@rhythmbeasts.com">hello@rhythmbeasts.com</a></p>
+  </div>
+</footer>
+<script src="sitio.js"></script>
 </body>
 </html>
